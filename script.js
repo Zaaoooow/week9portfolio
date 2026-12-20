@@ -90,3 +90,30 @@ if(lightbox) {
         }
     });
 }
+
+//scroll reveal animations
+const revealElements = document.querySelectorAll(
+    ".hero, .collections, .about, .journal, .contact, .collection-card"
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach((element, index) => {
+    element.classList.add("reveal");
+
+    if(element.classList.contains("collection-card")) {
+        element.style.transitionDelay = `${index * 0.12}s`;
+    }
+
+    revealObserver.observe(element);
+});
