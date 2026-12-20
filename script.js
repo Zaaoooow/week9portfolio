@@ -31,8 +31,13 @@ if(lightbox) {
     function showPhoto(index) {
         currentPhotoIndex = index;
 
-        lightboxImage.src = photos[currentPhotoIndex].src;
-        lightboxImage.alt = photos[currentPhotoIndex].alt;
+        lightboxImage.style.opacity = "0";
+
+        setTimeout(() => {
+            lightboxImage.src = photos[currentPhotoIndex].src;
+            lightboxImage.alt = photos[currentPhotoIndex].alt;
+            lightboxImage.style.opacity = "1";
+        }, 150);
 
         const counter = document.getElementById("lightbox-counter");
 
@@ -63,6 +68,9 @@ if(lightbox) {
     photos.forEach((photo, index) => {
         photo.addEventListener("click", () => {
             lightbox.style.display = "flex";
+            requestAnimationFrame(() => {
+                lightbox.classList.add("open");
+            });
             document.body.style.overflow = "hidden";
             
             showPhoto(index);
@@ -94,8 +102,12 @@ if(lightbox) {
 
     //close ligtbox
     function closeLightbox() {
-        lightbox.style.display = "none";
-        document.body.style.overflow = "";
+        lightbox.classList.remove("open");
+        
+        setTimeout(() => {
+           lightbox.style.display = "none";
+           document.body.style.overflow = ""; 
+        }, 300);
     }
 
     //close using x
@@ -154,3 +166,37 @@ revealElements.forEach((element, index) => {
 
     revealObserver.observe(element);
 });
+
+//fade in photos when they load 
+
+const galleryPhotos = document.querySelectorAll(".photo-item img");
+
+galleryPhotos.forEach((photo) => {
+    if (photo.complete) {
+        photo.classList.add("loaded");
+    }
+    else {
+        photo.addEventListener("load", () => {
+            photo.classList.add("loaded");
+        });
+    }
+});
+
+//dark and light mode
+
+const themeToggle = document.getElementById("theme-toggle");
+
+if(themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        if(document.body.classList.contains("dark-mode")) {
+            themeToggle.textContent = "Light mode";
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+        }
+        else {
+            themeToggle.textContent = "Dark mode";
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+        }
+    });
+}

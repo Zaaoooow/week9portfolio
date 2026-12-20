@@ -1,5 +1,5 @@
 html {
-    scroll-behavior: smooth;;
+    scroll-behavior: smooth;
 }
 
 /* General page styling (:*/
@@ -14,6 +14,8 @@ body {
     background-color: #F2EBDD;
     color: #352B24;
     font-family: 'Libre Baskerville', serif;
+
+    animation: pageFadeIn 0.8s ease both;
 }
 
 /* Navgigation */
@@ -216,8 +218,17 @@ nav a:hover::after {
     transform: scale(1.03);
 }
 
-.collection-card:hover .collection-image {
-    opacity: 0.75;
+.collection-image {
+    position: relative;
+}
+
+.collection-image img {
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.collection-card:hover .collection-image img {
+    transform: scale(1.04);
+    filter: brightness(0.85);
 }
 
 .collection-card h3 {
@@ -322,11 +333,17 @@ nav a:hover::after {
     aspect-ratio: 3 / 4;
     object-fit: cover;
     display: block;
-    transition: transform 0.4s ease;
+    transition: transform 0.4s ease, opacity 0.5s ease;
+    opacity: 0;
+
 }
 
 .photo-item {
     overflow: hidden;
+}
+
+.photo-item img.loaded {
+    opacity: 1;
 }
 
 .photo-item:hover img {
@@ -371,6 +388,13 @@ nav a:hover::after {
     font-weight: normal;
     color: #352B24;
     margin: 0 0 5px;
+
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.photo-item:hover .photo-caption h3 {
+    color: #A17C5B;
+    transform: translateX(5px);
 }
 
 .photo-caption p {
@@ -391,11 +415,18 @@ nav a:hover::after {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgb(0, 0, 0, 0.9);
+    background-color: rgb(0, 0, 0, 0.9);
 
     justify-content: center;
     align-items: center;
     padding: 40px;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
 }
 
 .lightbox img {
@@ -404,6 +435,8 @@ nav a:hover::after {
     width: auto;
     height: auto;
     object-fit: contain;
+
+    transition: opacity 0.2s ease;
 }
 
 .lightbox-close {
@@ -524,11 +557,12 @@ nav a:hover::after {
 .journal-item {
     border-top: 1px solid #A17C5B;
     padding-top: 20px;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .journal-item:hover {
     transform: translateY(-4px);
+    border-color: #765C45;
 }
 
 .journal-date {
@@ -599,7 +633,8 @@ nav a:hover::after {
 }
 
 .contact-link:hover {
-    color: #A17C5B
+    color: #A17C5B;
+    letter-spacing: 1px;
 }
 
 /* footer */
@@ -757,4 +792,132 @@ nav a:hover::after {
 
 .hero-image:hover .hero-caption {
     color: #A17C5B;
+}
+
+/* page entrance animatino */
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: pageFadeIn 0.8s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* dark mode */
+
+body.dark-mode {
+    background: #24211E;
+    color: #F2EBDD;
+}
+
+body.dark-mode header {
+    background-color: #24211E;
+}
+
+body.dark-mode .logo,
+body.dark-mode nav a,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p {
+    color: #F2EBDD;
+}
+
+body.dark-mode .collection-card {
+    color: #F2EBDD;
+}
+
+body.dark-mode .collection-info h3,
+body.dark-mode .collection-info p {
+    color: #F2EBDD;
+}
+
+body.dark-mode .journal-item {
+    border-color: #765C45;
+}
+
+body.dark-mode nav a:hover {
+    color: #C49A75;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 1px solid #A17C5B;
+    color: #352B24;
+    padding: 9px 15px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: backgroud-color 0.3s ease, color 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: #A17C5B;
+    color: #F2EBDD;
+}
+
+body.dark-mode #theme-toggle {
+    color: #F2EBDD;
+    border-color: #C49A75;
+}
+
+body.dark-mode #theme-toggle:hover {
+    background-color: #C49A75;
+    color: #24211E;
+}
+
+body.dark-mode .journal-item {
+    background-color: #302A25;
+    border-color: #765C45;
+}
+
+body.dark-mode .journal-item p,
+body.dark-mode .journal-item h3 {
+    color: #F2EBDD;
+}
+
+body.dark-mode .about p {
+    color: #D8C8AE;
+}
+
+body.dark-mode .contact p{
+    color: #D8C8AE;
+}
+
+body.dark-mode .contact-link {
+    color: #F2EBDD;
+    border-color: #765C45;
+}
+
+body.dark-mode .contact-link:hover {
+    color: #C49A75;
+}
+
+body.dark-mode .site-footer {
+    background-color: #302A25;
+    color: #F2EBDD;
+}
+
+body.dark-mode .site-footer p,
+body.dark-mode .site-footer a {
+    color: #F2EBDD;
+}
+
+body.dark-mode .journal {
+    background-color: #302A25;
 }
