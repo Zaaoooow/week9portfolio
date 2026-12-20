@@ -186,10 +186,17 @@ galleryPhotos.forEach((photo) => {
 
 const themeToggle = document.getElementById("theme-toggle");
 
-if(themeToggle) {
-    themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("dark-mode");
+//loaded saved theme
+const savedTheme = localStorage.getItem("theme");
 
+if(savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+}
+
+if(themeToggle) {
+
+    //update button text
+    function updateThemeButton() {
         if(document.body.classList.contains("dark-mode")) {
             themeToggle.textContent = "Light mode";
             themeToggle.setAttribute("aria-label", "Switch to light mode");
@@ -198,5 +205,21 @@ if(themeToggle) {
             themeToggle.textContent = "Dark mode";
             themeToggle.setAttribute("aria-label", "Switch to dark mode");
         }
+    }
+
+    updateThemeButton();
+
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        //saev theme choice
+        if(document.body.classList.contains("dark-mode")) {
+            localStorage.setItem("theme", "dark");
+        }
+        else {
+            localStorage.setItem("theme", "light");
+        }
+
+        updateThemeButton();
     });
 }
