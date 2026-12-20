@@ -1,0 +1,76 @@
+/* General page styling (:*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 30px;
+    background-color: #F2EBDD;
+    color: #352B24;
+    font-family: 'Libre Baskerville', serif;
+}
+
+/* Navgigation */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #A17C5B;
+}
+
+.logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 0;
+}
+
+nav a {
+    color: #352B24;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Intrudoction */
+
+.hero {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 35px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.eyebrow {
+    color: #A17C5B;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 60px;
+    font-weight: normal;
+    line-height: 1.08;
+}
+
+.photographer {
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* featured photo placejolder */
+
+.hero-image {
+    height: 380px;
+    background: #D8C8AE;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #765C45;
+    font-size: 14px;
+}
