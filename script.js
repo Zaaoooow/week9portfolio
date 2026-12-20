@@ -9,11 +9,23 @@ const lightbox = document.getElementById("lightbox");
 if(lightbox) {
     const lightboxImage = document.getElementById("lightbox-image");
     const photos = document.querySelectorAll(".clickable-photo");
+    //check for missing photos
+    photos.forEach((photo) => {
+        photo.addEventListener("error", () => {
+            photo.alt = "Photo unavailable";
+            photo.style.backgroundColor = "#D8C8AE";
+        });
+    });
     const closeButton = document.querySelector(".lightbox-close");
     const prevButton = document.querySelector(".lightbox-prev");
     const nextButton = document.querySelector(".lightbox-next");
 
     let currentPhotoIndex = 0;
+
+    let touchStartX = 0;
+    let touchEndx = 0;
+
+
 
     //display a photyo
     function showPhoto(index) {
@@ -27,6 +39,25 @@ if(lightbox) {
         counter.textContent = 
             `${String(currentPhotoIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
     }
+
+    //swipe navigation
+    lightbox.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+    });
+
+    lightbox.addEventListener("touchend", (event) => {
+        touchEndx = event.changedTouches[0].screenX;
+        
+        let swipeDistance = touchEndx - touchStartX;
+
+        if(swipeDistance < -50) {
+            nextButton.click();
+        }
+
+        if(swipeDistance > 50) {
+            prevButton.click();
+        }
+    });
 
     //open photo when clicked
     photos.forEach((photo, index) => {

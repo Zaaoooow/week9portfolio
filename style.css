@@ -29,6 +29,8 @@ header {
     background-color: #F2EBDD;
 
     box-shadow: 0 2px 12px rgba(53, 43, 36, 0.06);
+
+    padding: 15px 10px;
 }
 
 nav {
@@ -41,18 +43,37 @@ nav {
     font-size: 30px;
     font-weight: normal;
     margin: 0;
+
+    color: #352B24;
+    text-decoration: none;
+    transition: color 0.3s ease;
 }
 
 nav a {
+    position: relative;
     color: #352B24;
     text-decoration: none;
     font-size: 14px;
-
     transition: color 0.3s ease;
 }
 
 nav a:hover {
     color: #A17C5B;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background-color: #A17C5B;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 /* Intrudoction */
@@ -65,9 +86,18 @@ nav a:hover {
     margin-top: 30px;
 }
 
+.hero-caption {
+    font-size: 11px;
+    color: #765C45;
+    letter-spacing: 1px;
+    margin-top: 12px;
+
+    transition: color 0.3s ease;
+}
+
 .hero-image img {
     width: 100%;
-    height: 100%;
+    height: 600px;
     object-fit: cover;
     display: block;
 }
@@ -93,19 +123,17 @@ nav a:hover {
 /* featured photo placejolder */
 
 .hero-image {
-    height: 380px;
-    background: #D8C8AE;
+    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #765C45;
-    font-size: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    background: transparent;
 }
 
 /* collections section */
 
 .collections {
-    margin-top: 100px;
+    margin-top: 120px;
     padding-bottom: 80px;
 }
 
@@ -142,6 +170,11 @@ nav a:hover {
     display: flex;
     flex-direction: column;
     text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.collection-card:hover {
+    transform: translateY(-5px);
 }
 
 .collection-card:nth-child(4) {
@@ -193,12 +226,23 @@ nav a:hover {
     font-weight: normal;
     margin: 15px 0 5px;
     color: #352B24;
+
+    transition: color 0.3s ease;
+}
+
+.collection-card:hover h3{
+    color: #A17C5B;
 }
 
 .collection-card p {
     font-size: 12px;
     color: #765C45;
     margin-top: 5px;
+    transition: color 0.3s ease;
+}
+
+.collection-card:hover p {
+    color: #A17C5B;
 }
 
 /* making it work on differnet res and layouts*/
@@ -227,10 +271,6 @@ nav a:hover {
 
     .hero h2 {
         font-size: 42px;
-    }
-
-    .hero-image {
-        height: 260px;
     }
 
     .section-heading {
@@ -297,14 +337,6 @@ nav a:hover {
     font-size: 14px;
     color: #765C45;
     margin-top: 12px;
-}
-
-.logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 24px;
-    color: #352B24;
-    text-decoration: none;
-    font-weight: normal;
 }
 
 .logo:visited {
@@ -381,6 +413,10 @@ nav a:hover {
     color: white;
     font-size: 40px;
     cursor: pointer;
+
+    background: none;
+    border: none;
+    padding: 0;
 }
 
 .lightbox-prev,
@@ -486,8 +522,13 @@ nav a:hover {
 }
 
 .journal-item {
-    border-top: 1px sold #A17C5B;
+    border-top: 1px solid #A17C5B;
     padding-top: 20px;
+    transition: transform 0.3s ease;
+}
+
+.journal-item:hover {
+    transform: translateY(-4px);
 }
 
 .journal-date {
@@ -502,6 +543,11 @@ nav a:hover {
     font-weight: normal;
     color: #352B24;
     margin: 15px 0;
+    transition:  color 0.3s ease;
+}
+
+.journal-item:hover h3 {
+    color: #A17C5B;
 }
 
 .journal-item > p:last-child {
@@ -585,7 +631,7 @@ nav a:hover {
 }
 
 .site-footer a:hover {
-    color: A17C5B;
+    color: #A17C5B;
 }
 
 .site-footer p {
@@ -665,33 +711,6 @@ nav a:hover {
     }
 }
 
-nav a {
-    position: relative;
-}
-
-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 1px;
-    background-color: #A17C5B;
-    transition: width 0.3s ease;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-.collection-card h3 {
-    transition: color 0.3s ease;
-}
-
-.collection-card:hover h3{
-    color: #A17C5B;
-}
-
 .photo-caption h3 {
     transition: color 0.3s ease;
 }
@@ -710,4 +729,32 @@ nav a:hover::after {
     z-index: 1001;
     font-size: 12px;
     letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    .hero-image {
+        height: auto;
+    }
+
+    .hero-image img {
+        height: 300px;
+        width: 100%;
+    }
+}
+
+.hero-image img {
+    transition: transform 0.4s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.02);
+}
+
+.hero-image .hero-caption {
+    color: #765C45;
+    transition: color 0.3s ease;
+}
+
+.hero-image:hover .hero-caption {
+    color: #A17C5B;
 }
