@@ -22,6 +22,11 @@ header {
     border-bottom: 1px solid #A17C5B;
 }
 
+nav {
+    display: flex;
+    gap: 35px;
+}
+
 .logo {
     font-family: 'DM Serif Display', serif;
     font-size: 30px;
@@ -73,4 +78,138 @@ nav a {
     align-items: center;
     color: #765C45;
     font-size: 14px;
+}
+
+/* collections section */
+
+.collections {
+    margin-top: 100px;
+    padding-bottom: 80px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin: 10px 0 0;
+}
+
+.section-description {
+    color: #765C45;
+    font-size: 13px;
+}
+
+/* Colelction grid */
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 25px;
+}
+
+.collection-card {
+    grid-column: span 2;
+    text-decoration: none;
+    color: #352B24;
+}
+
+.collection-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.collection-ard:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.collection-image {
+    width: 100%;
+    height: 230px;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 0.3s ease;
+}
+
+/* individual collection photo s */
+
+.street {
+    background-image: url("images/street.jpg");
+}
+
+.wildlife {
+    background-image: url("images/wildlife.jpeg");
+}
+
+.stories {
+    background-image: ;
+}
+
+.collection-card:hover .collection-image {
+    opacity: 0.75;
+}
+
+.collection-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-weight: normal;
+    margin: 15px 0 5px;
+}
+
+.collection-card p {
+    font-size: 12px;
+    color: #8B735E;
+    margin-top: 5px;
+}
+
+/* making it work on differnet res and layouts*/
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero-image {
+        height: 260px;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .collection-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .collection-card,
+    .collection-card:nth-child(4),
+    .collection-card:nth-child(5) {
+        grid-column: auto;
+    }
 }
