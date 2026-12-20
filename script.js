@@ -21,6 +21,11 @@ if(lightbox) {
 
         lightboxImage.src = photos[currentPhotoIndex].src;
         lightboxImage.alt = photos[currentPhotoIndex].alt;
+
+        const counter = document.getElementById("lightbox-counter");
+
+        counter.textContent = 
+            `${String(currentPhotoIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
     }
 
     //open photo when clicked
@@ -52,6 +57,7 @@ if(lightbox) {
             newIndex = 0;
         }
 
+        console.log("new photo index: ", newIndex);
         showPhoto(newIndex);
     });
 

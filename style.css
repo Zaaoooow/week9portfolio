@@ -47,6 +47,12 @@ nav a {
     color: #352B24;
     text-decoration: none;
     font-size: 14px;
+
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #A17C5B;
 }
 
 /* Intrudoction */
@@ -214,6 +220,8 @@ nav a {
     }
 
     .hero {
+        gap: 15px;
+        margin-top: 20px;
         grid-template-columns: 1fr;
     }
 
@@ -404,6 +412,12 @@ nav a {
 @media (max-width: 550px) {
     .lightbox {
         padding: 15px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+        font-size: 32px;
     }
     
     .lightbox img {
@@ -598,4 +612,102 @@ nav a {
 .reveal.visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* contact linsk layout */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .hero h2{
+        font-size: 38px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .about h2,
+    .contact h2 {
+        font-size: 34px;
+    }
+
+    .collection-heading h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 700px) {
+    .collection-heading {
+        padding: 60px 5% 35px;
+    }
+
+    .photo-gallery {
+        padding: 25px 5% 60px;
+        gap: 20px;
+    }
+}
+
+nav a {
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background-color: #A17C5B;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.collection-card h3 {
+    transition: color 0.3s ease;
+}
+
+.collection-card:hover h3{
+    color: #A17C5B;
+}
+
+.photo-caption h3 {
+    transition: color 0.3s ease;
+}
+
+.photo-item:hover .photo-caption h3 {
+    color: #A17C5B;
+}
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-family: 'Libre Baskerville', serif;
+    z-index: 1001;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
