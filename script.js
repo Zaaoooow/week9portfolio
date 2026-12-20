@@ -1,3 +1,77 @@
 //website interactions will go here
 
 console.log("Welcome to my portfolio.")
+
+// lightbox functionality
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const photos = document.querySelectorAll(".clickable-photo");
+const closeButton = document.querySelector(".lightbox-close");
+const prevButton = document.querySelector(".lightbox-prev");
+const nextButton = document.querySelector(".lightbox-next");
+
+let currentPhotoIndex = 0;
+
+//display a photyo
+function showPhoto(index) {
+    currentPhotoIndex = index;
+
+    lightboxImage.src = photos[currentPhotoIndex].src;
+    lightboxImage.alt = photos[currentPhotoIndex].alt;
+}
+
+//open photo when clicked
+photos.forEach((photo, index) => {
+    photo.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        document.body.style.overflow = "hidden";
+        
+        showPhoto(index);
+    });
+});
+
+//go to previous photo
+prevButton.addEventListener("click", () => {
+    let newIndex = currentPhotoIndex - 1;
+
+    if(newIndex < 0) {
+        newIndex = photos.length - 1;
+    }
+
+    showPhoto(newIndex);
+});
+
+//go to nex tphoto 
+nextButton.addEventListener("click", () => {
+    let newIndex = currentPhotoIndex + 1;
+
+    if(newIndex >= photos.length) {
+        newIndex = 0;
+    }
+
+    showPhoto(newIndex);
+});
+
+//close ligtbox
+function closeLightbox() {
+    lightbox.style.display = "none";
+    document.body.style.overflow = "auto";
+}
+
+//close using x
+closeButton.addEventListener("click", closeLightbox);
+
+//chose when clicking the back
+lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+//cose using escape
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+});
