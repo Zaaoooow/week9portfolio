@@ -384,3 +384,58 @@ nav a {
 .lightbox-next:hover {
     color: #D8C8AE;
 }
+
+@media (max-width: 550px) {
+    .lightbox {
+        padding: 15px;
+    }
+    
+    .lightbox img {
+        max-width: 100%;
+        max-height: 80%;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        font-size: 25px;
+        padding: 10px;
+    }
+}
+
+/* about seciton */
+
+.about {
+    padding: 100px 12%;
+    max-width: 1100px;
+}
+
+.about h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: normal;
+    color: #352B24;
+    max-width: 650px;
+    margin: 20px 0;
+}
+
+.about > p:last-child {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px;
+    line-height: 2;
+    color: #765C45;
+    max-width: 600px;
+}
+
+/* JOUrnal section */
+
+.journal {
+    
+}

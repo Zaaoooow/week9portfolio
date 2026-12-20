@@ -5,73 +5,88 @@ console.log("Welcome to my portfolio.")
 // lightbox functionality
 
 const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightbox-image");
-const photos = document.querySelectorAll(".clickable-photo");
-const closeButton = document.querySelector(".lightbox-close");
-const prevButton = document.querySelector(".lightbox-prev");
-const nextButton = document.querySelector(".lightbox-next");
 
-let currentPhotoIndex = 0;
+if(lightbox) {
+    const lightboxImage = document.getElementById("lightbox-image");
+    const photos = document.querySelectorAll(".clickable-photo");
+    const closeButton = document.querySelector(".lightbox-close");
+    const prevButton = document.querySelector(".lightbox-prev");
+    const nextButton = document.querySelector(".lightbox-next");
 
-//display a photyo
-function showPhoto(index) {
-    currentPhotoIndex = index;
+    let currentPhotoIndex = 0;
 
-    lightboxImage.src = photos[currentPhotoIndex].src;
-    lightboxImage.alt = photos[currentPhotoIndex].alt;
-}
+    //display a photyo
+    function showPhoto(index) {
+        currentPhotoIndex = index;
 
-//open photo when clicked
-photos.forEach((photo, index) => {
-    photo.addEventListener("click", () => {
-        lightbox.style.display = "flex";
-        document.body.style.overflow = "hidden";
-        
-        showPhoto(index);
+        lightboxImage.src = photos[currentPhotoIndex].src;
+        lightboxImage.alt = photos[currentPhotoIndex].alt;
+    }
+
+    //open photo when clicked
+    photos.forEach((photo, index) => {
+        photo.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            document.body.style.overflow = "hidden";
+            
+            showPhoto(index);
+        });
     });
-});
 
-//go to previous photo
-prevButton.addEventListener("click", () => {
-    let newIndex = currentPhotoIndex - 1;
+    //go to previous photo
+    prevButton.addEventListener("click", () => {
+        let newIndex = currentPhotoIndex - 1;
 
-    if(newIndex < 0) {
-        newIndex = photos.length - 1;
+        if(newIndex < 0) {
+            newIndex = photos.length - 1;
+        }
+
+        showPhoto(newIndex);
+    });
+
+    //go to nex tphoto 
+    nextButton.addEventListener("click", () => {
+        let newIndex = currentPhotoIndex + 1;
+
+        if(newIndex >= photos.length) {
+            newIndex = 0;
+        }
+
+        showPhoto(newIndex);
+    });
+
+    //close ligtbox
+    function closeLightbox() {
+        lightbox.style.display = "none";
+        document.body.style.overflow = "";
     }
 
-    showPhoto(newIndex);
-});
+    //close using x
+    closeButton.addEventListener("click", closeLightbox);
 
-//go to nex tphoto 
-nextButton.addEventListener("click", () => {
-    let newIndex = currentPhotoIndex + 1;
+    //chose when clicking the back
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
 
-    if(newIndex >= photos.length) {
-        newIndex = 0;
-    }
+    //keyboard controls
+    document.addEventListener("keydown", (event) => {
+        if (lightbox.style.display !== "flex") {
+            return;
+        }
 
-    showPhoto(newIndex);
-});
+        if(event.key === "Escape") {
+            closeLightbox();
+        }
 
-//close ligtbox
-function closeLightbox() {
-    lightbox.style.display = "none";
-    document.body.style.overflow = "auto";
+        if(event.key === "ArrowLeft") {
+            prevButton.click();
+        }
+
+        if(event.key === "ArrowRight") {
+            nextButton.click();
+        }
+    });
 }
-
-//close using x
-closeButton.addEventListener("click", closeLightbox);
-
-//chose when clicking the back
-lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-        closeLightbox();
-    }
-});
-
-//cose using escape
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-        closeLightbox();
-    }
-});
