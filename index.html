@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <script>
-        const savedTheme = localStorage.getItem("theme");
-
-        if(savedTheme === "dark") {
-            document.documentElement.classList.add("dark-mode");
+        if(localStorage.getItem("theme") === "dark") {
+            document.documentElement.style.backgroundColor = "#24211E";
         }
     </script>
     
@@ -206,7 +204,7 @@
 
     </main>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
     <footer class="site-footer">
         <p>Zhaohua Wang.</p>
@@ -216,5 +214,9 @@
         <a href="#top">Back to top ↑</a>
 
     </footer>
+
+    <button id="back-to-top" aria-label="Back to top">
+        ↑
+    </button>
 </body>
 </html>

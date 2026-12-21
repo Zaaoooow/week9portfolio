@@ -223,3 +223,21 @@ if(themeToggle) {
         updateThemeButton();
     });
 }
+
+//back to top button
+const backToTop = document.getElementById("back-to-top");
+if(backToTop) {
+
+    window.addEventListener("scroll", () => {
+        const scrollPosition = window.scrollY;
+
+        backToTop.classList.toggle("visible", scrollPosition > 400);
+    });
+
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}

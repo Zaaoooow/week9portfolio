@@ -894,69 +894,57 @@ body.dark-mode nav a:hover {
     color: #F2EBDD;
 }
 
-html.dark-mode body,
 body.dark-mode #theme-toggle {
     color: #F2EBDD;
     border-color: #C49A75;
 }
 
-html.dark-mode body,
 body.dark-mode #theme-toggle:hover {
     background-color: #C49A75;
     color: #24211E;
 }
 
-html.dark-mode body,
 body.dark-mode .journal-item {
     background-color: #302A25;
     border-color: #765C45;
 }
 
-html.dark-mode body,
 body.dark-mode .journal-item p,
 body.dark-mode .journal-item h3 {
     color: #F2EBDD;
 }
 
-html.dark-mode body,
 body.dark-mode .about p {
     color: #D8C8AE;
 }
 
-html.dark-mode body,
 body.dark-mode .contact p{
     color: #D8C8AE;
 }
 
-html.dark-mode body,
 body.dark-mode .contact-link {
     color: #F2EBDD;
     border-color: #765C45;
 }
 
-html.dark-mode body,
 body.dark-mode .contact-link:hover {
     color: #C49A75;
 }
 
-html.dark-mode body,
 body.dark-mode .site-footer {
     background-color: #302A25;
     color: #F2EBDD;
 }
 
-html.dark-mode body,
 body.dark-mode .site-footer p,
 body.dark-mode .site-footer a {
     color: #F2EBDD;
 }
 
-html.dark-mode body,
 body.dark-mode .journal {
     background-color: #302A25;
 }
 
-html.dark-mode body,
 body.dark-mode .collection-heading h1,
 body.dark-mode .collection-heading p{
     color: #F2EBDD;
@@ -973,3 +961,44 @@ p,
 a {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* back to top button */
+
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+
+    background-color: #A17C5B;
+    color: #F2EBDD;
+    border: none;
+    border-radius: 50%;
+
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background-color: #765C45;
+}
+
